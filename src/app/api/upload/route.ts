@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { NextRequest, NextResponse } from 'next/server';
 import { MAX_UPLOAD_BYTES, validateUploadFile } from '@/lib/upload';
+import { isRegistrationClosed, SD_REGISTRATION_CLOSED_MESSAGE } from '@/lib/registration-availability';
 
 export const runtime = 'nodejs';
 
@@ -13,6 +14,13 @@ export async function POST(req: NextRequest) {
     const jenjang = req.nextUrl.searchParams.get('jenjang')?.toLowerCase() || '';
     if (!ALLOWED_LEVELS.has(jenjang)) {
       return NextResponse.json({ success: false, message: 'Jenjang pendidikan tidak valid.' }, { status: 400 });
+    }
+
+    if (isRegistrationClosed(jenjang)) {
+      return NextResponse.json(
+        { success: false, message: SD_REGISTRATION_CLOSED_MESSAGE },
+        { status: 409 }
+      );
     }
 
     const encodedName = req.headers.get('x-file-name') || '';

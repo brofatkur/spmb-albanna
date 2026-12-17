@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
+import ClosedRegistrationButton from '@/components/ClosedRegistrationButton';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -42,12 +43,9 @@ export default function Navbar() {
           >
             PAUD (KB/TK)
           </Link>
-          <Link
-            href="/spmb-sdit"
-            className="px-3 py-2 text-sm font-medium text-slate-700 hover:text-emerald-700 rounded-lg hover:bg-slate-50 transition"
-          >
-            SDIT
-          </Link>
+          <ClosedRegistrationButton className="px-3 py-2 text-sm font-medium text-amber-700 hover:text-amber-800 rounded-lg hover:bg-amber-50 transition cursor-not-allowed">
+            SDIT (Penuh)
+          </ClosedRegistrationButton>
           <Link
             href="/spmb-smp"
             className="px-3 py-2 text-sm font-medium text-slate-700 hover:text-emerald-700 rounded-lg hover:bg-slate-50 transition"
@@ -90,13 +88,12 @@ export default function Navbar() {
           >
             SPMB PAUD (KB & TK)
           </Link>
-          <Link
-            href="/spmb-sdit"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
+          <ClosedRegistrationButton
+            onBeforeNotify={() => setMobileMenuOpen(false)}
+            className="block w-full text-left px-3 py-2 text-sm font-medium text-amber-700 hover:bg-amber-50 rounded-lg cursor-not-allowed"
           >
-            SPMB SDIT
-          </Link>
+            SPMB SDIT (Kuota Penuh)
+          </ClosedRegistrationButton>
           <Link
             href="/spmb-smp"
             onClick={() => setMobileMenuOpen(false)}

@@ -11,6 +11,7 @@ import { randomUUID } from 'crypto';
 import { validateUploadFile } from '@/lib/upload';
 import { getRequiredDocumentFields } from '@/lib/required-documents';
 import { createInternalResourceToken } from '@/lib/admin-session';
+import { isRegistrationClosed, SD_REGISTRATION_CLOSED_MESSAGE } from '@/lib/registration-availability';
 
 export async function POST(req: NextRequest) {
   try {
@@ -57,6 +58,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { success: false, message: 'Jenjang pendidikan tidak valid.' },
         { status: 400 }
+      );
+    }
+
+    if (isRegistrationClosed(jenjang)) {
+      return NextResponse.json(
+        { success: false, message: SD_REGISTRATION_CLOSED_MESSAGE },
+        { status: 409 }
       );
     }
 

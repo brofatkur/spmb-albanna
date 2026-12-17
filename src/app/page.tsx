@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ClosedRegistrationButton from '@/components/ClosedRegistrationButton';
 import {
   ArrowRight,
   Baby,
@@ -104,9 +105,20 @@ export default function HomePage() {
                     <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition">{item.name}</h3>
                     <p className="text-xs text-slate-500 font-semibold mt-1">{item.usia}</p>
                     <p className="text-sm text-slate-600 mt-3 leading-relaxed flex-1">{item.desc}</p>
-                    <Link href={item.slug} className={`mt-6 w-full py-3 rounded-xl font-bold text-sm text-white flex items-center justify-center gap-1.5 shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${item.btnColor}`}>
-                      Daftar {item.badge} <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </Link>
+                    {item.id === 'sd' ? (
+                      <>
+                        <ClosedRegistrationButton className="mt-6 w-full py-3 rounded-xl font-bold text-sm text-amber-950 bg-amber-300 hover:bg-amber-200 flex items-center justify-center gap-1.5 shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 cursor-not-allowed">
+                          Kuota SDIT Penuh
+                        </ClosedRegistrationButton>
+                        <p className="mt-2 text-center text-xs font-semibold text-amber-700" role="status">
+                          Pendaftaran SDIT sementara ditutup.
+                        </p>
+                      </>
+                    ) : (
+                      <Link href={item.slug} className={`mt-6 w-full py-3 rounded-xl font-bold text-sm text-white flex items-center justify-center gap-1.5 shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${item.btnColor}`}>
+                        Daftar {item.badge} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </Link>
+                    )}
                     <a
                       href={item.brochure}
                       download

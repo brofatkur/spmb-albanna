@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { MapPin, Phone, Mail, Globe } from 'lucide-react';
+import ClosedRegistrationButton from '@/components/ClosedRegistrationButton';
 
 export default function Footer() {
   return (
@@ -34,9 +35,9 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/spmb-sdit" className="hover:text-emerald-400 transition">
-                SPMB SDIT
-              </Link>
+              <ClosedRegistrationButton className="text-left text-amber-400 hover:text-amber-300 transition cursor-not-allowed">
+                SPMB SDIT (Kuota Penuh)
+              </ClosedRegistrationButton>
             </li>
             <li>
               <Link href="/spmb-smp" className="hover:text-emerald-400 transition">
